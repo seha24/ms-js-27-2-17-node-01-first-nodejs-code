@@ -13,9 +13,11 @@ router.get('/', (req, res, next) => {
 });
 
 router.post('/add-location', (req, res, next) => {
+  const id = Math.random();
+
   locationStorage.locations.push({
     //
-    id: Math.random(),
+    id: id,
     address: req.body.address,
     coords: {
       //
@@ -24,7 +26,7 @@ router.post('/add-location', (req, res, next) => {
     },
   });
 
-  res.json({ message: 'stored location!' });
+  res.json({ message: 'stored location!', locId: id });
 });
 
 router.get('/location', (req, res, next) => {});
